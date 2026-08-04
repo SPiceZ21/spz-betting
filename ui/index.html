@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>spz-betting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root" class="hidden">
+
+    <!-- top bar -->
+    <div class="bet-top">
+      <span class="bet-eyebrow"><span class="dot"></span> LIVE BETTING</span>
+      <div class="bet-top-r">
+        <span id="status" class="bet-status open">OPEN</span>
+        <span class="kc">/bet</span>
+      </div>
+    </div>
+
+    <!-- pool module -->
+    <div class="mod bet-pool">
+      <span class="mod-label">POOL</span>
+      <span id="pool" class="pl-val">0</span>
+      <span class="pl-unit">CR</span>
+    </div>
+
+    <!-- racer modules -->
+    <div id="list" class="bet-list"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
