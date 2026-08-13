@@ -173,6 +173,10 @@ AddStateBagChangeHandler("raceState", "global", function(_, _, value)
     if not value or Config.Enabled == false then return end
 
     if value == "LIVE" then
+        -- The raceState bag can be re-broadcast to "LIVE" repeatedly (resyncs).
+        -- Only open a pool ONCE per race — otherwise every re-broadcast wiped the
+        -- pool and reset all bets every few seconds.
+        if Pool then return end
         Pool = NewPool()
         log("Info", "Betting open", "Pool opened at GO")
         BroadcastBoard()
