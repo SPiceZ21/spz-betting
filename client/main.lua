@@ -5,6 +5,18 @@
 
 local myBets = {}   -- [racerSrc] = amount  (mirror of server, for board highlight)
 
+-- Base theme (server.cfg spz_theme_* convars via spz-core).
+local function pushBettingTheme(theme)
+    if theme and next(theme) then
+        SendNUIMessage({ action = 'theme', theme = theme })
+    end
+end
+CreateThread(function()
+    local ok, theme = pcall(function() return exports['spz-core']:GetTheme() end)
+    if ok then pushBettingTheme(theme) end
+end)
+AddEventHandler('SPZ:themeUpdated', function(theme) pushBettingTheme(theme) end)
+
 local function isSpectator()
     local st = LocalPlayer.state
     return not (st.inRace or st.inQueue)

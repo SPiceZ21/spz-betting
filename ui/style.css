@@ -7,6 +7,7 @@
 
 :root {
   --primary:  #ff6600;
+  --primary-rgb: 255, 102, 0;
   --gold:     #ffcf3f;
   --success:  #00ff9d;
   --font:     'Panchang', ui-sans-serif, system-ui, sans-serif;
@@ -86,8 +87,8 @@ html, body {
   font-size: 8px;
   font-weight: 700;
   color: var(--primary);
-  background: rgba(255, 102, 0, 0.1);
-  border: 1px solid rgba(255, 102, 0, 0.3);
+  background: rgba(var(--primary-rgb), 0.1);
+  border: 1px solid rgba(var(--primary-rgb), 0.3);
   border-radius: 3px;
   padding: 1px 5px;
 }
@@ -130,8 +131,8 @@ html, body {
 
 .brow { gap: 7px; }
 .brow.mine {
-  background: linear-gradient(to left, rgba(255, 98, 0, 0.24), var(--mod-bg) 70%);
-  border-color: rgba(255, 102, 0, 0.3);
+  background: linear-gradient(to left, rgba(var(--primary-rgb), 0.24), var(--mod-bg) 70%);
+  border-color: rgba(var(--primary-rgb), 0.3);
 }
 .brow.leader .bpos { color: var(--gold); }
 
