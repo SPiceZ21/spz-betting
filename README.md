@@ -36,6 +36,12 @@ in escrow by `player_id`.
 Betting opens at GO (race LIVE) and closes by the configured rule, so nobody can wager on
 a decided result. The rake is logged, not banked.
 
+The pool settles on `SPZ:raceEnd`, which fires once per race with the final classification
+— never on `SPZ:racerFinished` (per finisher), which would settle against a one-row field
+the moment the leader crosses. The `'lap'` close rule is driven by `SPZ:standings`, so the
+close can lag the leader's lap by up to `spz-races`' `Config.StandingsBroadcastInterval`
+(2.5 s).
+
 ## Commands
 
 | Command | Effect |
